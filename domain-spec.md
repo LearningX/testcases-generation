@@ -20,10 +20,18 @@
 - ...
 
 ## Acceptance criteria (paste from story, keep original IDs)
-| AC | Statement | Status |
-|---|---|---|
-| AC-01 | _paste verbatim_ | Verified / Gap |
-| AC-01A | _paste verbatim_ | Verified / Gap |
+| AC | Statement | Expected outcome | Status |
+|---|---|---|---|
+| AC-01 | _paste verbatim_ | _copy/derive a comparable outcome (diff-able: string/count/list/state/position)_ | Verified |
+| AC-02 | _paste verbatim_ | _if none → `TBD — reason`_ | Incomplete — missing expected criteria |
+
+**Expected-outcome quality check (mandatory):**
+- Every AC must have an outcome a tester can **compare with the actual result** to decide pass/fail.
+- Mark and move to **Open Questions** if:
+  - `Incomplete — missing expected criteria` — story states no outcome
+  - `Incomplete — non-comparable outcome` — subjective: "look good", "user friendly", "reasonable", "appropriate", "nice", "smooth", "satisfied"
+  - `Incomplete — expected criteria not defined` — deferred: "subject to agreed/approved/TBD behavior"
+- Never invent an expected outcome; write `TBD — <reason> (AC-xx)` instead.
 
 Gap-check rule: every AC must map to ≥1 `REQ_*`/test case; report any AC with no
 test coverage and any story requirement with no AC as **Open Questions**.

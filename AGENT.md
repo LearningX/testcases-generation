@@ -37,7 +37,8 @@ nix-shell -p python312 --run 'python3 {{WORKSPACE}}/scripts/validate_csv.py {{WO
 When new user stories / acceptance criteria arrive:
 1. Merge them into `domain-spec.md` **first** (keep the AC IDs).
 2. Run a **story ↔ spec gap check** and report missing ACs / uncovered requirements as **Open Questions**.
-3. Get sign-off before regenerating the CSV.
+3. Run an **expected-outcome quality check**: every AC must have a comparable outcome — mark non-comparable/missing ones `Incomplete — …` (see Generate/update hard rules).
+4. Get sign-off before regenerating the CSV.
 
 ## Update protocol
 1. Update `domain-spec.md` first (product truth; merge any new story / AC content)
@@ -59,6 +60,11 @@ When new user stories / acceptance criteria arrive:
 ## Generate / update hard rules
 - Do **NOT** hallucinate UI labels, API codes, permissions, or timings not in `domain-spec.md`
 - **Missing-info fallback:** if `domain-spec.md` does not define a value, label, limit, message or option list, write `TBD` in that cell (never invent a value) and list the gap under **Open Questions** in the reply
+- **Comparable expected results only:** an expected outcome is acceptable only if a tester can decide **pass/fail deterministically** by comparing it with the actual result (exact string, count, list, state, visible position). Reject and **mark**:
+  - `Incomplete — missing expected criteria` — the story/AC states no outcome
+  - `Incomplete — non-comparable outcome` — subjective wording: "look good", "user friendly", "reasonable", "appropriate", "nice", "smooth", "satisfied", "enhance quality"
+  - `Incomplete — expected criteria not defined` — deferred wording: "subject to agreed/approved/TBD behavior"
+  Handling: mark it in the `domain-spec.md` AC table, add it to **Open Questions**, and in the CSV write `TBD — <reason> (AC-xx)` in Expected Result. **Never invent an outcome, never leave Expected Result blank.**
 - Concrete test data only; when a step has no data use `NA` (not blank, not `N/A`)
 - One atomic action per Test Steps row; do not merge scenarios
 - Always write/update `.csv` (never markdown tables as the suite)

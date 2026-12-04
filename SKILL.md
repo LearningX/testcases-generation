@@ -64,15 +64,50 @@ Workspace layout:
 5. Re-validate CSV.
 6. Report Added / Updated / Obsolete IDs, counts, Open Questions.
 
-## Hard rules (never violate)
-Follow the workspace `AGENT.md` exactly. Summary:
-- No product knowledge beyond `domain-spec.md`; missing value → `TBD` + Open Questions
-- `NA` for non-applicable test data (not `N/A`, not blank)
-- Atomic steps; no merged scenarios; no markdown tables as the suite
-- Requirement ID / Priority / Automation / Test Level / Status mandatory on every first row
-- Enums: Priority `P1|P2|P3` · Automation `Yes|No|Partial` ·
-  Test Level `Unit|Integration|E2E|Regression|System` · Status `Active|Obsolete` ·
-  Scenarios `[Positive]|[Negative]|[Edge]`
+## DO (always)
+- Read the workspace `AGENT.md` first and follow it **exactly**
+- Generate only from `domain-spec.md` (never from raw `story.md`)
+- Merge new stories/ACs into `domain-spec.md` **before** touching the CSV
+- Use `NA` for non-applicable test data; `TBD` + Open Questions for undefined values
+- Make every step atomic (one action per row)
+- Fill Requirement ID / Priority / Automation / Test Level / Status on every first row
+- Run the validator and fix until it prints `OK`
+- Report Added / Updated / Obsolete IDs, counts, and Open Questions
+
+## NEVER (hard don'ts)
+1. **Don't** generate test cases directly from `story.md` — always from `domain-spec.md`
+2. **Don't** invent values: UI labels, API codes, messages, thresholds, option lists,
+   permissions or timings that are not in `domain-spec.md` → write `TBD` instead
+3. **Don't** use `N/A` or leave Test Data / Expected Result blank → use `NA`
+4. **Don't** merge scenarios or combine two actions in one step
+5. **Don't** renumber existing `TC_xxx` IDs during an update
+6. **Don't** delete CSV rows → set `Status = Obsolete` + reason/date in `Notes/Defect ID`
+7. **Don't** hand-edit the CSV without patching `domain-spec.md` first
+8. **Don't** put product rules inside `AGENT.md` / `SKILL.md` (format + process only)
+9. **Don't** output markdown tables as the suite — always write the `.csv`
+10. **Don't** repeat the Test Case ID on step rows or fill meta columns on step rows
+    (step rows: only Test Steps, Test Data, Expected Result)
+11. **Don't** assign more than one Test Level per case; use the decision order
+    (System → E2E → Regression → Integration → Unit, first match wins)
+12. **Don't** mark a case `E2E` unless it needs a generated result, or `System`
+    unless a human must judge real output; `Automation=No` ⇒ almost always `System`
+13. **Don't** use scenario labels other than `[Positive]`, `[Negative]`, `[Edge]`
+14. **Don't** swap the `Test Case` (module) and `Test Scenarios` (label + title) columns
+15. **Don't** skip the validator or claim done while it prints `FAILED`
+16. **Don't** accept an expected result that cannot be compared with the actual result —
+    subjective wording ("look good", "user friendly", "reasonable", "appropriate",
+    "smooth", "satisfied") is non-comparable → mark the AC
+    `Incomplete — non-comparable outcome` and write `TBD — <reason> (AC-xx)` in Expected Result
+17. **Don't** invent expected outcomes for stories/ACs that state none —
+    mark `Incomplete — missing expected criteria` (or `…expected criteria not defined`
+    when deferred to "agreed/approved behavior"), log in Open Questions, never leave blank
+
+## Allowed enums (exact strings)
+- Priority: `P1` | `P2` | `P3`
+- Automation: `Yes` | `No` | `Partial`
+- Test Level: `Unit` | `Integration` | `E2E` | `Regression` | `System`
+- Status: `Active` | `Obsolete`
+- Scenarios: `[Positive]` | `[Negative]` | `[Edge]`
 
 ## Output
 Always write/update a `.csv` in the feature workspace. Validate with the workspace
