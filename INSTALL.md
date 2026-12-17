@@ -101,7 +101,7 @@ Close Cursor completely and open it again.
 This forces Cursor to load the new skill.
 
 **How to confirm it's loaded:** in Cursor chat, type:
-> Create test cases for a feature using AGENT.md
+> Create test cases for a feature using AGENTS.md
 
 If the agent responds asking which feature workspace / tells you it needs a
 `domain-spec.md` → ✅ it's working.
@@ -130,7 +130,7 @@ Next steps:
 This creates a folder like this:
 ```
 checkout-tests/
-  AGENT.md          ← rules (already filled in)
+  AGENTS.md         ← rules (already filled in)
   story.md          ← paste the user story here (you do this)
   domain-spec.md    ← write the clean requirements here (you do this)
   checkout_TestCases_IEEE829.csv   ← empty for now (AI fills it)
@@ -146,12 +146,18 @@ checkout-tests/
 2. Open `domain-spec.md` → write the clean rules + acceptance criteria (AC-01, AC-02...)
    → **check**: does it cover everything the story asked? (human checkpoint)
 3. In Cursor chat, from inside that workspace folder:
-   > Generate test cases from domain-spec using AGENT.md
+   > Generate test cases from domain-spec using AGENTS.md
 4. The AI writes the CSV, runs the validator until it says `OK`, and reports:
    - which test IDs were added
    - counts (Positive/Negative/Edge, Priority, Test Level)
-   - **Open Questions** (anything marked `TBD`)
+   - **Open Questions** (anything marked `TBD`, including ACs marked
+     `Incomplete — missing/non-comparable expected criteria`)
 5. **You review** the CSV in Excel/Google Sheets and approve.
+
+> 💡 Expected-result rule: every expected outcome must be **comparable** with the
+> actual result. If the story says only "looks good" / "user friendly" / "subject
+> to agreed behavior", the agent marks the AC `Incomplete — …` instead of
+> inventing an outcome.
 
 ---
 

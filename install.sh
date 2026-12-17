@@ -45,6 +45,6 @@ cat <<'EOF'
      /path/to/testcase-agent-template/bootstrap.sh <slug> <TASK_ID> "<Feature Name>"
 3. Paste the raw user story into <workspace>/story.md
 4. Distil it into <workspace>/domain-spec.md (AC table + REQ catalog)
-5. In chat: "Generate test cases from domain-spec using AGENT.md"
+5. In chat: "Generate test cases from domain-spec using AGENTS.md"
 6. Review the CSV + Open Questions, then approve.
 EOF

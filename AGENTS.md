@@ -1,4 +1,4 @@
-# {{FEATURE_NAME}} — Test Case Agent (single source)
+# {{FEATURE_NAME}} — Test Case Agent (single source: AGENTS.md)
 
 Use this file with the shared skill **`feature-testcase-agent`** (template skill: `SKILL.md` in this folder).  
 This file merges **feature profile + agent workflow + IEEE 829 / ISTQB format rules**. Do not use a separate format file.
@@ -24,14 +24,14 @@ nix-shell -p python312 --run 'python3 {{WORKSPACE}}/scripts/validate_csv.py {{WO
 ```
 
 ## How to prompt
-- `Generate full {{FEATURE_NAME}} test cases from domain-spec using AGENT.md`
+- `Generate full {{FEATURE_NAME}} test cases from domain-spec using AGENTS.md`
 - `Update test cases:` then paste the requirement change
 - `Add cases for <feature>` / `Mark obsolete TC_0xx because <reason>`
 
 ## Sources of truth (strict chain)
 1. `story.md` — raw user story / ACs, **immutable input**. Never generate test cases directly from it.
 2. `domain-spec.md` — distilled, testable product truth + AC list + `REQ_*` catalog. **The only generation source.**
-3. `AGENT.md` (this file) — process + format only; **contains zero product rules**.
+3. `AGENTS.md` (this file) — process + format only; **contains zero product rules**.
 4. CSV — derived artifact; regenerable from `domain-spec.md`, never hand-edited without patching the spec first.
 
 When new user stories / acceptance criteria arrive:
@@ -60,6 +60,7 @@ When new user stories / acceptance criteria arrive:
 ## Generate / update hard rules
 - Do **NOT** hallucinate UI labels, API codes, permissions, or timings not in `domain-spec.md`
 - **Missing-info fallback:** if `domain-spec.md` does not define a value, label, limit, message or option list, write `TBD` in that cell (never invent a value) and list the gap under **Open Questions** in the reply
+- **Don't invent requirements, fields, steps or numbers** — everything in the CSV must trace to `domain-spec.md`. In the reply, list **Assumptions** (interpretations you made) and **Open Questions** (missing info needing an answer) as two separate sections — never merge them
 - **Comparable expected results only:** an expected outcome is acceptable only if a tester can decide **pass/fail deterministically** by comparing it with the actual result (exact string, count, list, state, visible position). Reject and **mark**:
   - `Incomplete — missing expected criteria` — the story/AC states no outcome
   - `Incomplete — non-comparable outcome` — subjective wording: "look good", "user friendly", "reasonable", "appropriate", "nice", "smooth", "satisfied", "enhance quality"

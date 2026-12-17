@@ -8,7 +8,7 @@ the accessories project).
 ## Contents
 | File | Purpose |
 |---|---|
-| `AGENT.md` | Feature profile + workflow + IEEE 829/ISTQB 15-column format rules (template with `{{...}}` placeholders) |
+| `AGENTS.md` | Feature profile + workflow + IEEE 829/ISTQB 15-column format rules (template with `{{...}}` placeholders) |
 | `domain-spec.md` | Product-truth skeleton: functional areas, AC table, `REQ_*` catalog, Open Questions |
 | `story.md` | Raw user story container — **read-only input, never generated from** |
 | `SKILL.md` | Shared dispatcher skill (**new** skill name: `feature-testcase-agent`) — process/format only, no product content |
@@ -29,6 +29,10 @@ domain-spec.md  = single product truth (only generation source)
 ```
 Rules: AGENT/SKILL files hold **zero** product rules; the CSV is an output and
 must never be hand-edited without patching `domain-spec.md` first.
+**Expected outcomes must be comparable** with the actual result — subjective
+("look good", "user friendly") or deferred ("subject to agreed behavior")
+outcomes are marked `Incomplete — …` in the AC table and written as
+`TBD — <reason> (AC-xx)` in the CSV, never invented.
 
 ## Bootstrap a new feature
 ```bash

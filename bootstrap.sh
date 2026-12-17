@@ -27,10 +27,10 @@ subst() {
       "$1"
 }
 
-subst "$SRC/AGENT.md"        > "$DEST/AGENT.md"
 subst "$SRC/domain-spec.md"  > "$DEST/domain-spec.md"
 subst "$SRC/story.md"        > "$DEST/story.md"
 subst "$SRC/SKILL.md"        > "$DEST/SKILL.md"
+subst "$SRC/AGENTS.md"       > "$DEST/AGENTS.md"
 cp "$SRC/scripts/validate_csv.py" "$DEST/scripts/"
 cp "$SRC/csv-header.csv" "$DEST/${SLUG}_TestCases_IEEE829.csv"
 
